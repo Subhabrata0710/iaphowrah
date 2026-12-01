@@ -818,6 +818,19 @@ function handleRegisterWorkshop(data) {
 // ============================================================
 // SEND WORKSHOP CONFIRMATION EMAIL
 // ============================================================
+// Workshop venue/date lookup, keyed by workshop name as sent from the site.
+// Keep in sync with WORKSHOP_CONFIG in script.js.
+const WORKSHOP_VENUES = {
+  'Adolescent Workshop': { date: '18th December 2026', venue: 'B R Singh Hospital Auditorium' },
+  'Nephrology Workshop': { date: '18th December 2026', venue: 'Neotia Bhagirathi Women and Child Care Centre, New Town' },
+  'PEDIATRIC RADIOLOGY WORKSHOP': { date: '18th December 2026', venue: 'RIVERA BANQUET, Opposite Howrah Railway Museum' }
+};
+
+function getWorkshopDetails(workshopName) {
+  const key = String(workshopName || '').trim();
+  return WORKSHOP_VENUES[key] || { date: '18th December 2026', venue: 'See workshop details on the conference website' };
+}
+
 function sendWorkshopConfirmationEmail(regId, registrant, workshopName, fee, paymentId) {
   const subject = `Workshop Registration Confirmed - 45th WB PEDICON 2026 [${regId}]`;
 
@@ -829,8 +842,8 @@ Your registration for the following workshop is now confirmed:
 ─────────────────────────────────────────────────
 Registration ID   : ${regId}
 Workshop          : ${workshopName}
-Date              : 18th December 2026
-Venue             : B R Singh Hospital Auditorium
+Date              : ${getWorkshopDetails(workshopName).date}
+Venue             : ${getWorkshopDetails(workshopName).venue}
 Amount Paid       : ₹${fee}
 Payment ID        : ${paymentId || 'N/A'}
 Status            : Confirmed
