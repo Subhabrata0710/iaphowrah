@@ -46,11 +46,18 @@
       isFree: true
     },
     Faculty: {
-      // earlyBird: 1000,  // ← UNCOMMENT when Faculty pricing is confirmed
-      // regular:   1000,  // ← UNCOMMENT when Faculty pricing is confirmed
-      earlyBird: null,
-      regular: null,
-      tba: true
+      // Faculty registration is free (Rs. 0)
+      earlyBird: 0,
+      regular: 0,
+      isFree: true
+    },
+    // Workshop-only registration: no conference registration, so no conference fee.
+    // Only the selected workshop's fee is payable.
+    'Workshop Only': {
+      earlyBird: 0,
+      regular: 0,
+      isFree: true,
+      workshopOnly: true
     }
   };
 
@@ -547,7 +554,7 @@
     const period = getRegistrationPeriod();
     const fees = REGISTRATION_FEES[category];
     if (!fees) return null;
-    if (fees.isFree) return { amount: 0, isFree: true, period };
+    if (fees.isFree) return { amount: 0, isFree: true, workshopOnly: !!fees.workshopOnly, period };
     if (fees.tba || period === 'tba') return { amount: null, tba: true, period };
     const amount = fees[period];
     if (amount === null) return { amount: null, tba: true, period };
@@ -638,11 +645,17 @@
 
     if (result.isFree) {
       const grandTotal = totalWorkshopFee;
+      const freeNotes = {
+        'Senior Citizen': 'Conference: FREE (Senior Citizen &gt;65 years)',
+        'Faculty': 'Conference: FREE (Faculty)',
+        'Workshop Only': 'Workshop registration only (conference registration not included)'
+      };
+      const freeNote = freeNotes[category] || 'Conference: FREE';
       feeBox.innerHTML = `
         <div class="fee-period">${periodLabels[result.period] || ''}</div>
         <div class="fee-amount" style="color:var(--color-success)">${grandTotal > 0 ? '&#8377;' + grandTotal.toLocaleString('en-IN') : 'FREE'}</div>
         <div class="fee-note">
-          Conference: FREE (Senior Citizen &gt;65 years)
+          ${freeNote}
           ${wsBreakdown ? '<br>' + wsBreakdown : ''}
         </div>`;
       if (totalEl) totalEl.textContent = grandTotal > 0 ? '₹' + grandTotal.toLocaleString('en-IN') : 'FREE';
@@ -741,7 +754,12 @@
     if (!feeResult) return showToast('Invalid category selected.', 'error');
 
     if (feeResult.tba || feeResult.amount === null) {
-      return showToast('Registration fee for Faculty is not yet configured. Please contact the secretariat.', 'info');
+      return showToast('Registration fee for this category is not yet configured. Please contact the secretariat.', 'info');
+    }
+
+    // Workshop-only registration must include a workshop
+    if (feeResult.workshopOnly && selectedWorkshops.length === 0) {
+      return showToast('Please select a workshop to continue.', 'info');
     }
 
     const confAmount = feeResult.amount;
