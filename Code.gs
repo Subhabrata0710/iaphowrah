@@ -413,9 +413,8 @@ function handleRegistration(data) {
     // 5. Send Acknowledgment Email
     // --------------------------------------------------------
     try {
-      if (data.category !== 'Faculty') {
-        sendAcknowledgmentEmail(regId, data);
-      }
+      // All categories (including Faculty) receive the acknowledgment email.
+      sendAcknowledgmentEmail(regId, data);
     } catch (emailErr) {
       console.error('Acknowledgment email failed:', emailErr);
 
