@@ -24,6 +24,7 @@
     confPartner: 'Roshni Enterprise Event Management',
     confPartnerPhone: '9830367423',
     idPrefix: 'WBP26',
+    conferenceRegistrationOpen: false, // false = conference categories off, only Workshop Only allowed; true = re-open
     earlyBirdEnd: '2026-10-20', // inclusive
     secondPeriodEnd: '2026-12-10', // inclusive
   };
@@ -750,6 +751,11 @@
       }
     }
 
+    // Conference registration switched off: only workshop-only registrations allowed
+    if (!CONFERENCE_CONFIG.conferenceRegistrationOpen && category !== 'Workshop Only') {
+      return showToast('Conference registration is closed. Please select Workshop Only to register for a workshop.', 'info');
+    }
+
     const feeResult = getFeeForCategory(category);
     if (!feeResult) return showToast('Invalid category selected.', 'error');
 
@@ -1403,5 +1409,36 @@ if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
   } else {
     init();
+  }
+})();
+
+
+/* ============================================================
+   CONFERENCE REGISTRATION SWITCH (register page)
+   When WBP_CONFIG.conferenceRegistrationOpen (CONFERENCE_CONFIG) is false, the
+   conference categories are hidden/disabled and "Workshop Only" is
+   preselected. Already-registered attendees can still add workshops.
+   ============================================================ */
+(function () {
+  function applyConferenceSwitch() {
+    var cfg = window.WBP_CONFIG;
+    if (!cfg || cfg.conferenceRegistrationOpen) return;
+    var sel = document.getElementById('reg-category');
+    if (!sel) return;
+    Array.prototype.forEach.call(sel.options, function (opt) {
+      if (opt.value && opt.value !== 'Workshop Only') {
+        opt.disabled = true;
+        opt.hidden = true;
+      }
+    });
+    if (!sel.value) {
+      sel.value = 'Workshop Only';
+      if (typeof window.updateRegistrationFee === 'function') window.updateRegistrationFee();
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', applyConferenceSwitch);
+  } else {
+    applyConferenceSwitch();
   }
 })();
