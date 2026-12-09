@@ -24,7 +24,8 @@
     confPartner: 'Roshni Enterprise Event Management',
     confPartnerPhone: '9830367423',
     idPrefix: 'WBP26',
-    conferenceRegistrationOpen: false, // false = conference categories off, only Workshop Only allowed; true = re-open
+    conferenceRegistrationOpen: false, // false = regular conference categories off; only openCategories below are allowed; true = re-open all
+    openCategories: ['Workshop Only', 'Register for live conference'],
     earlyBirdEnd: '2026-10-20', // inclusive
     secondPeriodEnd: '2026-12-10', // inclusive
   };
@@ -59,6 +60,11 @@
       regular: 0,
       isFree: true,
       workshopOnly: true
+    },
+    // Live conference registration: flat fee
+    'Register for live conference': {
+      earlyBird: 2000,
+      regular: 2000
     }
   };
 
@@ -752,8 +758,8 @@
     }
 
     // Conference registration switched off: only workshop-only registrations allowed
-    if (!CONFERENCE_CONFIG.conferenceRegistrationOpen && category !== 'Workshop Only') {
-      return showToast('Conference registration is closed. Please select Workshop Only to register for a workshop.', 'info');
+    if (!CONFERENCE_CONFIG.conferenceRegistrationOpen && CONFERENCE_CONFIG.openCategories.indexOf(category) === -1) {
+      return showToast('This registration category is closed. Please select Workshop Only or Register for live conference.', 'info');
     }
 
     const feeResult = getFeeForCategory(category);
@@ -1426,7 +1432,7 @@ if (document.readyState === 'loading') {
     var sel = document.getElementById('reg-category');
     if (!sel) return;
     Array.prototype.forEach.call(sel.options, function (opt) {
-      if (opt.value && opt.value !== 'Workshop Only') {
+      if (opt.value && (cfg.openCategories || ['Workshop Only']).indexOf(opt.value) === -1) {
         opt.disabled = true;
         opt.hidden = true;
       }
