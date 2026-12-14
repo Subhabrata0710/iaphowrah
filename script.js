@@ -64,7 +64,8 @@
     // Live conference (online webinar) registration: flat fee
     'Register for live conference': {
       earlyBird: 1000,
-      regular: 1000
+      regular: 1000,
+      flat: true // fixed fee, not tied to the early bird / regular registration dates
     }
   };
 
@@ -564,6 +565,10 @@
     const fees = REGISTRATION_FEES[category];
     if (!fees) return null;
     if (fees.isFree) return { amount: 0, isFree: true, workshopOnly: !!fees.workshopOnly, period };
+    // Flat-fee categories ignore the registration dates and always use the regular fee
+    if (fees.flat && fees.regular !== null && fees.regular !== undefined) {
+      return { amount: fees.regular, isFree: false, tba: false, flat: true, period: 'regular' };
+    }
     if (fees.tba || period === 'tba') return { amount: null, tba: true, period };
     const amount = fees[period];
     if (amount === null) return { amount: null, tba: true, period };
@@ -661,7 +666,7 @@
       };
       const freeNote = freeNotes[category] || 'Conference: FREE';
       feeBox.innerHTML = `
-        <div class="fee-period">${periodLabels[result.period] || ''}</div>
+        <div class="fee-period">${result.flat ? '' : (periodLabels[result.period] || '')}</div>
         <div class="fee-amount" style="color:var(--color-success)">${grandTotal > 0 ? '&#8377;' + grandTotal.toLocaleString('en-IN') : 'FREE'}</div>
         <div class="fee-note">
           ${freeNote}
@@ -678,7 +683,7 @@
       const confFee = result.amount;
       const grandTotal = confFee + totalWorkshopFee;
       feeBox.innerHTML = `
-        <div class="fee-period">${periodLabels[result.period] || ''}</div>
+        <div class="fee-period">${result.flat ? '' : (periodLabels[result.period] || '')}</div>
         <div class="fee-amount">&#8377;${grandTotal.toLocaleString('en-IN')}</div>
         <div class="fee-note">
           Conference: &#8377;${confFee.toLocaleString('en-IN')}
