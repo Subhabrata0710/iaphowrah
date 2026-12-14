@@ -80,7 +80,8 @@
       fee: 1000,
       date: '18th December 2026',
       venue: 'B R Singh Hospital Auditorium',
-      description: ''
+      description: '',
+      registrationOpen: false // closed; set true to re-open
     },
     nephro: {
       id: 'nephro-w',
@@ -98,8 +99,7 @@
       fee: 1000,
       date: '18th December 2026',
       venue: 'IPGME&R & SSKM Hospital,Kolkata',
-      description: '',
-      registrationOpen: false // closed; set true to re-open
+      description: ''
     },
     radio: {
       id: 'radio',
@@ -108,8 +108,7 @@
       fee: 1000,
       date: '18th December 2026',
       venue: 'RIVERA BANQUET, Opposite Howrah Railway Museum',
-      description: '',
-      registrationOpen: false // closed; set true to re-open
+      description: ''
     }
   };
 
