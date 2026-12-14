@@ -98,7 +98,8 @@
       fee: 1000,
       date: '18th December 2026',
       venue: 'IPGME&R & SSKM Hospital,Kolkata',
-      description: ''
+      description: '',
+      registrationOpen: false // closed; set true to re-open
     },
     radio: {
       id: 'radio',
@@ -107,7 +108,8 @@
       fee: 1000,
       date: '18th December 2026',
       venue: 'RIVERA BANQUET, Opposite Howrah Railway Museum',
-      description: ''
+      description: '',
+      registrationOpen: false // closed; set true to re-open
     }
   };
 
@@ -522,18 +524,19 @@
     container.innerHTML = workshopKeys.map(key => {
       const ws = WORKSHOP_CONFIG[key];
       const isAlready = existing.some(e => e.toLowerCase() === ws.name.toLowerCase());
+      const isClosed = ws.registrationOpen === false && !isAlready;
       const checkId = 'ws-chk-' + key;
       // Radios share name="workshop-select" so only one can be chosen.
-      // Already-registered items get no name, so they stay outside the group.
-      const nameAttr = isAlready ? '' : ' name="workshop-select"';
-      return `<label for="${checkId}" class="workshop-card${isAlready ? ' workshop-card--done' : ''}">
-        <input type="radio" id="${checkId}" class="workshop-checkbox"${nameAttr} value="${key}"${isAlready ? ' disabled checked' : ''} onchange="updateRegistrationFee()">
+      // Already-registered and closed items get no name, so they stay outside the group.
+      const nameAttr = (isAlready || isClosed) ? '' : ' name="workshop-select"';
+      return `<label for="${checkId}" class="workshop-card${isAlready ? ' workshop-card--done' : ''}"${isClosed ? ' style="opacity:0.55;cursor:not-allowed;"' : ''}>
+        <input type="radio" id="${checkId}" class="workshop-checkbox"${nameAttr} value="${key}"${isAlready ? ' disabled checked' : (isClosed ? ' disabled' : '')} onchange="updateRegistrationFee()">
         <div class="workshop-card-body">
           <div class="workshop-card-name">${ws.name}</div>
           <div class="workshop-card-meta">${ws.date} &nbsp;|&nbsp; ${ws.venue}</div>
           <div class="workshop-card-desc" style="font-size:0.82rem;color:#555;margin-top:3px;">${ws.description}</div>
         </div>
-        <div class="workshop-card-fee">${isAlready ? '<span style="color:var(--color-success);font-weight:700;">✔ Registered</span>' : '&#8377;' + ws.fee.toLocaleString('en-IN')}</div>
+        <div class="workshop-card-fee">${isAlready ? '<span style="color:var(--color-success);font-weight:700;">✔ Registered</span>' : (isClosed ? '<span class="text-muted">Registration closed</span>' : '&#8377;' + ws.fee.toLocaleString('en-IN'))}</div>
       </label>`;
     }).join('');
   }
@@ -541,7 +544,7 @@
   // Returns array of WORKSHOP_CONFIG objects for all NEW checkboxes that are checked (not already registered)
   function getSelectedWorkshops() {
     const checked = document.querySelectorAll('.workshop-checkbox:checked:not(:disabled)');
-    return Array.from(checked).map(el => WORKSHOP_CONFIG[el.value]).filter(Boolean);
+    return Array.from(checked).map(el => WORKSHOP_CONFIG[el.value]).filter(ws => ws && ws.registrationOpen !== false);
   }
 
   // ============================================================
