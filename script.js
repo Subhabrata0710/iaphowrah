@@ -61,10 +61,10 @@
       isFree: true,
       workshopOnly: true
     },
-    // Live conference registration: flat fee
+    // Live conference (online webinar) registration: flat fee
     'Register for live conference': {
-      earlyBird: 2000,
-      regular: 2000
+      earlyBird: 1000,
+      regular: 1000
     }
   };
 
