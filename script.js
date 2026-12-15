@@ -25,7 +25,7 @@
     confPartnerPhone: '9830367423',
     idPrefix: 'WBP26',
     conferenceRegistrationOpen: false, // false = regular conference categories off; only openCategories below are allowed; true = re-open all
-    openCategories: ['Workshop Only', 'Register for live conference'],
+    openCategories: ['Workshop Only', 'Register for live conference', 'Faculty/organisers'],
     earlyBirdEnd: '2026-10-20', // inclusive
     secondPeriodEnd: '2026-12-10', // inclusive
   };
@@ -47,8 +47,8 @@
       regular: 0,
       isFree: true
     },
-    Faculty: {
-      // Faculty registration is free (Rs. 0)
+    'Faculty/organisers': {
+      // Faculty/organisers registration is free (Rs. 0)
       earlyBird: 0,
       regular: 0,
       isFree: true
@@ -661,12 +661,12 @@
       const grandTotal = totalWorkshopFee;
       const freeNotes = {
         'Senior Citizen': 'Conference: FREE (Senior Citizen &gt;65 years)',
-        'Faculty': 'Conference: FREE (Faculty)',
+        'Faculty/organisers': 'Conference: FREE (Faculty/organisers)',
         'Workshop Only': 'Workshop registration only (conference registration not included)'
       };
       const freeNote = freeNotes[category] || 'Conference: FREE';
       feeBox.innerHTML = `
-        <div class="fee-period">${result.flat ? '' : (periodLabels[result.period] || '')}</div>
+        <div class="fee-period">${result.period === 'tba' ? '' : (periodLabels[result.period] || '')}</div>
         <div class="fee-amount" style="color:var(--color-success)">${grandTotal > 0 ? '&#8377;' + grandTotal.toLocaleString('en-IN') : 'FREE'}</div>
         <div class="fee-note">
           ${freeNote}
@@ -766,7 +766,7 @@
 
     // Conference registration switched off: only workshop-only registrations allowed
     if (!CONFERENCE_CONFIG.conferenceRegistrationOpen && CONFERENCE_CONFIG.openCategories.indexOf(category) === -1) {
-      return showToast('This registration category is closed. Please select Workshop Only or Register for live conference.', 'info');
+      return showToast('This registration category is closed. Please select Workshop Only, Register for live conference or Faculty/organisers.', 'info');
     }
 
     const feeResult = getFeeForCategory(category);
