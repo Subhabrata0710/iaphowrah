@@ -9,6 +9,13 @@
   <style>
     .program-actions { display:flex; flex-wrap:wrap; gap:0.75rem; justify-content:center; margin-bottom:2rem; }
     .program-day { margin-bottom:3rem; }
+    .program-tabs { display:flex; gap:0.5rem; overflow-x:auto; -webkit-overflow-scrolling:touch; padding-bottom:0.75rem; margin-bottom:1.5rem; border-bottom:1px solid var(--color-border); scrollbar-width:thin; }
+    .program-tab { flex:0 0 auto; appearance:none; cursor:pointer; font:inherit; font-weight:600; font-size:0.95rem; padding:0.6rem 1.1rem; border-radius:999px; border:1.5px solid var(--color-primary); background:var(--color-white); color:var(--color-primary); white-space:nowrap; transition:background .15s ease,color .15s ease; }
+    .program-tab:hover { background:var(--color-light-bg); }
+    .program-tab[aria-selected="true"] { background:var(--color-primary); color:var(--color-white); }
+    .program-tab:focus-visible { outline:3px solid var(--color-accent); outline-offset:2px; }
+    .program-panel[hidden] { display:none; }
+    .workshop-meta { color:var(--color-text-muted); margin-top:0.75rem; }
     .program-day h2 { color:var(--color-primary); margin-bottom:0.25rem; }
     .program-day .program-venue { color:var(--color-text-muted); margin-bottom:1rem; }
     .sched-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; border:1px solid var(--color-border); border-radius:10px; background:var(--color-white); }
@@ -45,12 +52,19 @@
     <div class="container">
 
       <div class="program-actions">
-        <a href="WB-PEDICON-2026-Scientific-Program.pdf" download class="btn btn-primary">Download Program (PDF)</a>
-        <a href="#day-1" class="btn btn-outline">Day 1 - 19 December</a>
-        <a href="#day-2" class="btn btn-outline">Day 2 - 20 December</a>
+        <a href="WB-PEDICON-2026-Scientific-Program.pdf" download class="btn btn-primary">Download Conference Program (PDF)</a>
       </div>
 
-      <section class="program-day" id="day-1">
+      <div class="program-tabs" role="tablist" aria-label="Program schedule">
+        <button class="program-tab" role="tab" id="tab-day-1" aria-controls="panel-day-1" aria-selected="true" data-hash="day-1">Conference Day 1</button>
+        <button class="program-tab" role="tab" id="tab-day-2" aria-controls="panel-day-2" aria-selected="false" tabindex="-1" data-hash="day-2">Conference Day 2</button>
+        <button class="program-tab" role="tab" id="tab-adolescent" aria-controls="panel-adolescent" aria-selected="false" tabindex="-1" data-hash="adolescent">Adolescent Workshop</button>
+        <button class="program-tab" role="tab" id="tab-nephrology" aria-controls="panel-nephrology" aria-selected="false" tabindex="-1" data-hash="nephrology">Nephrology Workshop</button>
+        <button class="program-tab" role="tab" id="tab-cardiology" aria-controls="panel-cardiology" aria-selected="false" tabindex="-1" data-hash="cardiology">Pediatric Cardiology</button>
+        <button class="program-tab" role="tab" id="tab-radiology" aria-controls="panel-radiology" aria-selected="false" tabindex="-1" data-hash="radiology">Pediatric Radiology</button>
+      </div>
+
+      <section class="program-day program-panel" id="panel-day-1" role="tabpanel" aria-labelledby="tab-day-1">
         <h2>Day 1 - 19.12.2026 (Saturday)</h2>
         <p class="program-venue">45th West Bengal State PEDICON 2026 | Venue: The Park, Kolkata</p>
 <div class="sched-wrap"><table class="sched-table">
@@ -86,7 +100,7 @@
         </div>
       </section>
 
-      <section class="program-day" id="day-2">
+      <section class="program-day program-panel" id="panel-day-2" role="tabpanel" aria-labelledby="tab-day-2" hidden>
         <h2>Day 2 - 20.12.2026 (Sunday)</h2>
         <p class="program-venue">45th West Bengal State PEDICON 2026 | Venue: The Park, Kolkata</p>
 <div class="sched-wrap"><table class="sched-table">
@@ -119,9 +133,43 @@
 </tbody></table></div>
       </section>
 
-      <div class="program-actions">
-        <a href="WB-PEDICON-2026-Scientific-Program.pdf" download class="btn btn-primary">Download Program (PDF)</a>
-      </div>
+
+
+      <section class="program-day program-panel" id="panel-adolescent" role="tabpanel" aria-labelledby="tab-adolescent" hidden>
+        <h2>Adolescent Workshop</h2>
+        <div class="coming-soon-box">
+          <h3>Schedule Coming Soon</h3>
+          <p>The schedule for the Adolescent Workshop will be published here shortly.</p>
+          <p class="workshop-meta">18th December 2026 | B R Singh Hospital Auditorium</p>
+        </div>
+      </section>
+
+      <section class="program-day program-panel" id="panel-nephrology" role="tabpanel" aria-labelledby="tab-nephrology" hidden>
+        <h2>Nephrology Workshop</h2>
+        <div class="coming-soon-box">
+          <h3>Schedule Coming Soon</h3>
+          <p>The schedule for the Nephrology Workshop will be published here shortly.</p>
+          <p class="workshop-meta">18th December 2026 | Neotia Bhagirathi Women and Child Care Centre, New Town</p>
+        </div>
+      </section>
+
+      <section class="program-day program-panel" id="panel-cardiology" role="tabpanel" aria-labelledby="tab-cardiology" hidden>
+        <h2>Pediatric Cardiology Workshop</h2>
+        <div class="coming-soon-box">
+          <h3>Schedule Coming Soon</h3>
+          <p>The schedule for the Pediatric Cardiology Workshop will be published here shortly.</p>
+          <p class="workshop-meta">18th December 2026 | IPGME&amp;R &amp; SSKM Hospital, Kolkata</p>
+        </div>
+      </section>
+
+      <section class="program-day program-panel" id="panel-radiology" role="tabpanel" aria-labelledby="tab-radiology" hidden>
+        <h2>Pediatric Radiology Workshop</h2>
+        <div class="coming-soon-box">
+          <h3>Schedule Coming Soon</h3>
+          <p>The schedule for the Pediatric Radiology Workshop will be published here shortly.</p>
+          <p class="workshop-meta">18th December 2026 | Rivera Banquet, Opposite Howrah Railway Museum</p>
+        </div>
+      </section>
 
     </div>
   </main>
@@ -136,5 +184,45 @@
   </div>
 
   <script src="script.js"></script>
+  <script>
+    (function () {
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('.program-tab'));
+      if (!tabs.length) return;
+
+      function show(tab, updateHash) {
+        tabs.forEach(function (t) {
+          var on = t === tab;
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.tabIndex = on ? 0 : -1;
+          var panel = document.getElementById(t.getAttribute('aria-controls'));
+          if (panel) panel.hidden = !on;
+        });
+        if (updateHash) {
+          try { history.replaceState(null, '', '#' + tab.getAttribute('data-hash')); } catch (e) {}
+        }
+      }
+
+      function fromHash() {
+        var name = (location.hash || '').replace('#', '');
+        var match = tabs.filter(function (t) { return t.getAttribute('data-hash') === name; })[0];
+        show(match || tabs[0], false);
+      }
+
+      tabs.forEach(function (tab, i) {
+        tab.addEventListener('click', function () { show(tab, true); });
+        tab.addEventListener('keydown', function (e) {
+          var next = null;
+          if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+          else if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+          else if (e.key === 'Home') next = tabs[0];
+          else if (e.key === 'End') next = tabs[tabs.length - 1];
+          if (next) { e.preventDefault(); show(next, true); next.focus(); }
+        });
+      });
+
+      window.addEventListener('hashchange', fromHash);
+      fromHash();
+    })();
+  </script>
 </body>
 </html>
