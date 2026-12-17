@@ -100,7 +100,8 @@
       fee: 1000,
       date: '18th December 2026',
       venue: 'IPGME&R & SSKM Hospital,Kolkata',
-      description: ''
+      description: '',
+      registrationOpen: false // closed; set true to re-open
     },
     radio: {
       id: 'radio',
