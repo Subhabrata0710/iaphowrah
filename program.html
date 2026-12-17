@@ -16,6 +16,11 @@
     .program-tab:focus-visible { outline:3px solid var(--color-accent); outline-offset:2px; }
     .program-panel[hidden] { display:none; }
     .workshop-meta { color:var(--color-text-muted); margin-top:0.75rem; }
+    .sched-table tr.sched-break td { background:#fbf3df !important; font-weight:600; }
+    .sched-table tr.sched-section td { background:var(--color-primary) !important; color:var(--color-white); padding:0.55rem 0.8rem; }
+    .sched-section-title { font-weight:700; }
+    .sched-section-sub { margin-left:0.5rem; opacity:0.9; font-size:0.88rem; }
+    .workshop-note { color:var(--color-text-muted); font-size:0.9rem; margin-top:0.75rem; }
     .program-day h2 { color:var(--color-primary); margin-bottom:0.25rem; }
     .program-day .program-venue { color:var(--color-text-muted); margin-bottom:1rem; }
     .sched-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; border:1px solid var(--color-border); border-radius:10px; background:var(--color-white); }
@@ -146,29 +151,75 @@
 
       <section class="program-day program-panel" id="panel-nephrology" role="tabpanel" aria-labelledby="tab-nephrology" hidden>
         <h2>Nephrology Workshop</h2>
-        <div class="coming-soon-box">
-          <h3>Schedule Coming Soon</h3>
-          <p>The schedule for the Nephrology Workshop will be published here shortly.</p>
-          <p class="workshop-meta">18th December 2026 | Neotia Bhagirathi Women and Child Care Centre, New Town</p>
-        </div>
+        <p class="program-venue">Hands-on Procedures in Nephrology | West Bengal State PEDICON Pre-Conference Workshop<br>A venture of WBAP in association with BSPN &amp; SPICK</p>
+        <p class="workshop-meta">18th December 2026 | Neotia Bhagirathi Woman and Child Care Centre, Newtown, Kolkata</p>
+<div class="sched-wrap"><table class="sched-table"><thead><tr><th>Time</th><th>Duration</th><th>Topic</th><th>Speaker(s)</th><th>Chairperson(s)</th></tr></thead><tbody>
+<tr><td class="sched-time">9:00 – 9:20 am</td><td></td><td>Registration</td><td></td><td class="sched-chair"></td></tr>
+<tr class="sched-break"><td class="sched-time">9:20 – 9:30 am</td><td>10 min</td><td>Welcome and Pre test</td><td></td><td class="sched-chair"></td></tr>
+<tr><td class="sched-time">9:30 – 10:00 am</td><td>25+5 min</td><td>PD prescription - bench 2 bedside</td><td>Dr Sumantra Raut</td><td class="sched-chair">Prof Mausumi Nandi<br>Dr Afzal Hussain</td></tr>
+<tr><td class="sched-time">10:00 – 10:25 am</td><td>20+5 min</td><td>Acute PD armamentarium – catheters, fluids; complications in acute PD</td><td>Dr Sushmita Banerjee</td><td class="sched-chair">Dr Abhijit Sarkar<br>Dr Dibyendu RayChaudhuri</td></tr>
+<tr><td class="sched-time">10:25 – 10:55 am</td><td>25+5 min</td><td>Renal biopsy procedure basics; few spotters</td><td>Prof Rajiv Sinha</td><td class="sched-chair">Dr Atanu Bhadra<br>Dr Nandani Kanoria<br>Dr Pavitra Chakravarty</td></tr>
+<tr><td class="sched-time">10:55 – 11:20 am</td><td>20+5 min</td><td>Extracorporeal access: need to know facts</td><td>Dr Niladri Bose</td><td class="sched-chair">Prof Mihir Sarkar<br>Dr Avisek Podder</td></tr>
+<tr><td class="sched-time">11:20 am</td><td></td><td>Inauguration</td><td></td><td class="sched-chair">WBAP, NBWCCC, BSPN, SPICK</td></tr>
+<tr class="sched-break"><td class="sched-time">11:30 am</td><td></td><td>Tea break</td><td></td><td class="sched-chair"></td></tr>
+<tr><td class="sched-time">12:00 – 12:30 pm</td><td>30 min rotation</td><td>Renal biopsy Hands-on</td><td><strong>Dr Sumantra Raut</strong><br>Dr Suchismita Saha</td><td class="sched-chair"></td></tr>
+<tr><td class="sched-time" rowspan="3">12:30 – 1:00 pm</td><td rowspan="3">30 min rotation [3 in series]</td><td>PD catheters and fluids Demo</td><td><strong>Dr Rana Saha</strong><br>Dr Sanjukta Podder</td><td class="sched-chair" rowspan="3"></td></tr>
+<tr><td>HD catheter – Demo</td><td><strong>Prof Moumita Samanta</strong><br>Dr Shakil Akhtar</td></tr>
+<tr><td>Renal biopsy gun, biopsy sample vials; core cutting</td><td><strong>Prof Rajiv Sinha</strong><br>Dr Sanjukta Podder<br>Dr Anindita Mondal</td></tr>
+<tr class="sched-break"><td class="sched-time">1:00 pm</td><td></td><td>Lunch</td><td></td><td class="sched-chair"></td></tr>
+<tr><td class="sched-time">1:30 – 2:00 pm</td><td>30 min each by rotation</td><td>PD catheter insertion on Dummy Tummy</td><td><strong>Dr Sumantra Raut</strong><br>Dr Sanjukta Podder<br>Dr Rana Saha</td><td class="sched-chair"></td></tr>
+<tr><td class="sched-time">2:00 – 2:30 pm</td><td></td><td>Trouble shooting in acute PD: case based</td><td><strong>Prof Rajiv Sinha</strong><br>Prof Moumita Samanta<br>Dr Shakil Aktar</td><td class="sched-chair"></td></tr>
+<tr><td class="sched-time">2:30 – 3:00 pm</td><td></td><td>HD catheter insertion Hands-on</td><td><strong>Dr Somenath Gorain</strong><br>Dr Nandini Sinharay<br>Dr Niladri Bose</td><td class="sched-chair"></td></tr>
+<tr><td class="sched-time">3:00 – 3:30 pm</td><td></td><td>Post test</td><td>Dr Niladri Bose</td><td class="sched-chair"></td></tr>
+<tr class="sched-break"><td class="sched-time">3:30 pm</td><td></td><td>Valedictory, Certificate distribution</td><td></td><td class="sched-chair"></td></tr>
+</tbody></table></div>
+        <p class="workshop-note">Hands-on sessions run by rotation of participant teams.</p>
+        <p class="workshop-note"><strong>Workshop Coordinators:</strong> Dr Sumantra Kumar Raut (8240852469), Dr Niladri Bose (9875312569), Dr Somenath Gorain<br><strong>Venue related help:</strong> Mr Subhodip Banerjee (9073694231)</p>
       </section>
 
       <section class="program-day program-panel" id="panel-cardiology" role="tabpanel" aria-labelledby="tab-cardiology" hidden>
         <h2>Pediatric Cardiology Workshop</h2>
-        <div class="coming-soon-box">
-          <h3>Schedule Coming Soon</h3>
-          <p>The schedule for the Pediatric Cardiology Workshop will be published here shortly.</p>
-          <p class="workshop-meta">18th December 2026 | IPGME&amp;R &amp; SSKM Hospital, Kolkata</p>
-        </div>
+        <p class="workshop-meta">18th December 2026 | IPGME&amp;R &amp; SSKM Hospital, Kolkata</p>
+<div class="sched-wrap"><table class="sched-table"><thead><tr><th>Time</th><th>Topic</th><th>Speaker</th></tr></thead><tbody>
+<tr><td class="sched-time">10:00 – 10:05</td><td>Welcome address</td><td>Dr. Anish Chatterjee</td></tr>
+<tr class="sched-section"><td colspan="3"><span class="sched-section-title">A. Congenital Heart Disease Section</span> <span class="sched-section-sub">Chairpersons: Dr. Anish Chatterjee, Dr. Bijan Saha</span></td></tr>
+<tr><td class="sched-time">10:05 – 10:25</td><td>Increased Pulmonary Blood Flow lesions - Clinical clues and Management</td><td>Dr. Shatanik Sarkar</td></tr>
+<tr><td class="sched-time">10:25 – 10:40</td><td>Cyanotic Spell – Pediatric Cardiac Emergency</td><td>Dr. Mrigank Chaubey</td></tr>
+<tr><td class="sched-time">10:40 – 10:55</td><td>Neonate with Ventricular dysfunction – How to approach?</td><td>Dr. Lopamudra Mishra</td></tr>
+<tr><td class="sched-time">10:55 – 11:00</td><td>Discussion</td><td>All faculties</td></tr>
+<tr class="sched-section"><td colspan="3"><span class="sched-section-title">B. Emergency and ICU Section</span> <span class="sched-section-sub">Chairpersons: Dr. Dipankar Gupta, Dr. Mahaprasad Pal</span></td></tr>
+<tr><td class="sched-time">11:00 – 11:15</td><td>Cardiogenic Shock – A nightmare in PICU</td><td>Dr. Satyabrata Roy Chowdhoury</td></tr>
+<tr><td class="sched-time">11:15 – 11:30</td><td>Emergency management of Tachyarrhythmia</td><td>Dr. Somrita Laha</td></tr>
+<tr><td class="sched-time">11:30 – 11:35</td><td>Discussion</td><td>All faculties</td></tr>
+<tr class="sched-break"><td class="sched-time">11:35 – 11:55</td><td colspan="2">Inauguration and Tea Break</td></tr>
+<tr class="sched-section"><td colspan="3"><span class="sched-section-title">C. Cardio-Rheumatology Section</span> <span class="sched-section-sub">Chairpersons: Dr. Atanu Roy, Dr. Mrigank Chaubey</span></td></tr>
+<tr><td class="sched-time" rowspan="2">11:55 – 12:15</td><td>Kawasaki Disease – Recent Update on Diagnosis and Management (10 min)</td><td>Dr. Archan Sil</td></tr>
+<tr><td>Cardiology Point of View (5 mins)</td><td>Dr. Jayita Nandi</td></tr>
+<tr><td class="sched-time" rowspan="2">12:15 – 12:35</td><td>Takayasu Arteritis – Diagnostic Clues and Management (10 min)</td><td>Dr. Suprit Basu</td></tr>
+<tr><td>Cardiology Point of View (5 mins)</td><td>Dr. Shatanik Sarkar</td></tr>
+<tr><td class="sched-time">12:35 – 12:40</td><td>Discussion</td><td>All faculties</td></tr>
+<tr class="sched-break"><td class="sched-time">12:40 – 12:50</td><td colspan="2">Group Division for Workstations</td></tr>
+<tr class="sched-break"><td class="sched-time">12:50 – 13:30</td><td colspan="2">Lunch</td></tr>
+<tr class="sched-section"><td colspan="3"><span class="sched-section-title">D. Work Stations</span> <span class="sched-section-sub">13:30 – 15:00 | 40 minutes each (30 + 10)</span></td></tr>
+<tr><td class="sched-time" rowspan="3">40 minutes each<br>(30 + 10)</td><td>1. ECG (Basic, CHD and Arrhythmia)</td><td>Dr. Mrigank Chaubey<br>Dr. Shatanik Sarkar</td></tr>
+<tr><td>2. Echocardiography (Hands on) – Probes, Buttons, Basic views, POCUS</td><td>Dr. Sucheta Barman<br>Dr. Somrita Laha<br>Dr. Satyabrata Roy Chowdhoury</td></tr>
+<tr><td>3. Cardiac Interventions – Basic understanding (Pericardiocentesis, Device Closure, Balloon dilatation, BAS, PDA Stent)</td><td>Dr. Jayita Nandi<br>Dr. Lopamudra Mishra</td></tr>
+</tbody></table></div>
       </section>
 
       <section class="program-day program-panel" id="panel-radiology" role="tabpanel" aria-labelledby="tab-radiology" hidden>
         <h2>Pediatric Radiology Workshop</h2>
-        <div class="coming-soon-box">
-          <h3>Schedule Coming Soon</h3>
-          <p>The schedule for the Pediatric Radiology Workshop will be published here shortly.</p>
-          <p class="workshop-meta">18th December 2026 | Rivera Banquet, Opposite Howrah Railway Museum</p>
-        </div>
+        <p class="program-venue">Organized by Howrah Academy of Pediatrics</p>
+        <p class="workshop-meta">18th December 2026 | Rivera Banquet, Opposite Howrah Railway Museum</p>
+<div class="sched-wrap"><table class="sched-table"><thead><tr><th>Time</th><th>Session</th><th>Faculty</th></tr></thead><tbody>
+<tr><td class="sched-time">9:00 AM – 9:30 AM</td><td>Registration</td><td></td></tr>
+<tr><td class="sched-time">9:30 AM – 11:00 AM</td><td>Session 1: Pediatric X-rays – From Basics to Clinics</td><td>Prof. Dr. Swapan Kumar Ray</td></tr>
+<tr><td class="sched-time">11:00 AM – 12:30 PM</td><td>Session 2: POCUS – A Lifesaving Tool</td><td>Dr. Mihir Sarkar</td></tr>
+<tr class="sched-break"><td class="sched-time">12:30 PM – 12:45 PM</td><td>Tea Break</td><td></td></tr>
+<tr><td class="sched-time">12:45 PM – 2:15 PM</td><td>Session 3: Pediatric CT – Computed Tomography Simplified</td><td>Dr. Subhrajit Hazra</td></tr>
+<tr class="sched-break"><td class="sched-time">2:15 PM – 3:00 PM</td><td>Lunch</td><td></td></tr>
+<tr><td class="sched-time">3:00 PM – 4:30 PM</td><td>Session 4: Pediatric MRI – Much-Needed Clarity</td><td>Dr. Shramana Bagchi</td></tr>
+</tbody></table></div>
       </section>
 
     </div>
