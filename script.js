@@ -25,7 +25,7 @@
     confPartnerPhone: '9830367423',
     idPrefix: 'WBP26',
     conferenceRegistrationOpen: false, // false = regular conference categories off; only openCategories below are allowed; true = re-open all
-    openCategories: ['Workshop Only', 'Register for live conference', 'Faculty/organisers'],
+    openCategories: ['Register for live conference'], // add 'Workshop Only' / 'Faculty/organisers' here to re-open them
     earlyBirdEnd: '2026-10-20', // inclusive
     secondPeriodEnd: '2026-12-10', // inclusive
   };
@@ -91,7 +91,8 @@
       fee: 1000,
       date: '18th December 2026',
       venue: ' Neotia Bhagirathi women and child care cente, New Town',
-      description: ''
+      description: '',
+      registrationOpen: false // closed; set true to re-open
     },
     cardio: {
       id: 'cardio',
@@ -110,7 +111,8 @@
       fee: 1000,
       date: '18th December 2026',
       venue: 'RIVERA BANQUET, Opposite Howrah Railway Museum',
-      description: ''
+      description: '',
+      registrationOpen: false // closed; set true to re-open
     }
   };
 
@@ -767,7 +769,7 @@
 
     // Conference registration switched off: only workshop-only registrations allowed
     if (!CONFERENCE_CONFIG.conferenceRegistrationOpen && CONFERENCE_CONFIG.openCategories.indexOf(category) === -1) {
-      return showToast('This registration category is closed. Please select Workshop Only, Register for live conference or Faculty/organisers.', 'info');
+      return showToast('This registration category is closed. Please select ' + CONFERENCE_CONFIG.openCategories.join(' or ') + '.', 'info');
     }
 
     const feeResult = getFeeForCategory(category);
@@ -1446,7 +1448,7 @@ if (document.readyState === 'loading') {
       }
     });
     if (!sel.value) {
-      sel.value = 'Workshop Only';
+      sel.value = (cfg.openCategories && cfg.openCategories[0]) || '';
       if (typeof window.updateRegistrationFee === 'function') window.updateRegistrationFee();
     }
   }
